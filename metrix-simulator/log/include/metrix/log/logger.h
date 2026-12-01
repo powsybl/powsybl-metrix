@@ -280,6 +280,8 @@ struct Sync {
     {
         std::scoped_lock lock(logger.mutex_);
         logger.logImpl();
+        // the asynchronous sinks must have processed their records before the process exits
+        boost::log::core::get()->flush();
         return logger;
     }
 };
