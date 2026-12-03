@@ -63,7 +63,7 @@ public class MappingKeyNetworkValue {
     private double getGeneratorValue(Generator generator, EquipmentVariable variable) {
         return switch (variable) {
             case TARGET_P -> generator.getTargetP();
-            case TARGET_Q -> generator.getLocalTargetQ();
+            case TARGET_Q -> generator.getRegulatingTargetQ();
             case MIN_P -> generator.getMinP();
             case MAX_P -> generator.getMaxP();
             case VOLTAGE_REGULATOR_ON -> generator.isRegulating() ? ON_VALUE : OFF_VALUE;
