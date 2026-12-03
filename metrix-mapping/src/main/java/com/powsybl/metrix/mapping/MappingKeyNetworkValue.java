@@ -67,7 +67,7 @@ public class MappingKeyNetworkValue {
             case MIN_P -> generator.getMinP();
             case MAX_P -> generator.getMaxP();
             case VOLTAGE_REGULATOR_ON -> generator.isRegulating() ? ON_VALUE : OFF_VALUE;
-            case TARGET_V -> generator.getLocalTargetV();
+            case TARGET_V -> generator.getRegulatingTargetV();
             case DISCONNECTED -> generator.getTerminal().isConnected() ? OFF_VALUE : ON_VALUE;
             default ->
                 throw new TimeSeriesMappingException(String.format("Unknown variable %s for generator %s", variable, generator.getId()));
