@@ -128,7 +128,7 @@ public class MappingKeyNetworkValue {
                     twoWindingsTransformer.getPhaseTapChanger().isRegulating());
             // mapToRatioTapChanger variables
             case RATIO_TAP_POSITION -> twoWindingsTransformer.getRatioTapChanger().getTapPosition();
-            case TARGET_V -> twoWindingsTransformer.getRatioTapChanger().getLocalTargetV();
+            case TARGET_V -> twoWindingsTransformer.getRatioTapChanger().getRegulatingTargetV();
             case LOAD_TAP_CHANGING_CAPABILITIES ->
                 twoWindingsTransformer.getRatioTapChanger().hasLoadTapChangingCapabilities() ? ON_VALUE : OFF_VALUE;
             case RATIO_REGULATING -> twoWindingsTransformer.getRatioTapChanger().isRegulating() ? ON_VALUE : OFF_VALUE;
