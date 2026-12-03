@@ -13,6 +13,7 @@ import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.Substation;
 import com.powsybl.iidm.network.TopologyKind;
 import com.powsybl.iidm.network.VoltageLevel;
+import com.powsybl.iidm.network.regulation.RegulationMode;
 
 /**
  * 2 buses connected by a line.
@@ -109,8 +110,11 @@ public final class MappingTestNetwork {
                 .setMinP(0f)
                 .setMaxP(1000f)
                 .setTargetP(900f)
-                .setTargetV(380f)
-                .setVoltageRegulatorOn(true)
+                .setLocalTargetV(380f)
+                .newVoltageRegulation()
+                    .withMode(RegulationMode.VOLTAGE)
+                    .withRegulating(true)
+                    .add()
                 .add();
         vl1.newGenerator()
                 .setId("G2")
@@ -119,8 +123,11 @@ public final class MappingTestNetwork {
                 .setMinP(0f)
                 .setMaxP(500f)
                 .setTargetP(400f)
-                .setTargetV(380f)
-                .setVoltageRegulatorOn(true)
+                .setLocalTargetV(380f)
+                .newVoltageRegulation()
+                    .withMode(RegulationMode.VOLTAGE)
+                    .withRegulating(true)
+                    .add()
                 .add();
         vl2.newGenerator()
                 .setId("G3")
@@ -130,8 +137,11 @@ public final class MappingTestNetwork {
                 .setMinP(0f)
                 .setMaxP(1000f)
                 .setTargetP(900f)
-                .setTargetV(380f)
-                .setVoltageRegulatorOn(true)
+                .setLocalTargetV(380f)
+                .newVoltageRegulation()
+                    .withMode(RegulationMode.VOLTAGE)
+                    .withRegulating(true)
+                    .add()
                 .add();
         vl2.newGenerator()
                 .setId("G4")
@@ -141,8 +151,11 @@ public final class MappingTestNetwork {
                 .setMinP(10f)
                 .setMaxP(90f)
                 .setTargetP(35f)
-                .setTargetQ(0f)
-                .setVoltageRegulatorOn(false)
+                .setLocalTargetQ(0f)
+                .newVoltageRegulation()
+                    .withMode(RegulationMode.VOLTAGE)
+                    .withRegulating(false)
+                    .add()
                 .add();
         vl1.newLoad()
                 .setId("LD1")
