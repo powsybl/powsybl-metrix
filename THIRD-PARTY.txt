@@ -14,11 +14,11 @@ List of third-party dependencies grouped by their license type.
         * Apache Commons Text (org.apache.commons:commons-text:1.14.0 - https://commons.apache.org/proper/commons-text)
         * Apache Commons Text (org.apache.commons:commons-text:1.15.0 - https://commons.apache.org/proper/commons-text)
         * Apache Groovy (org.apache.groovy:groovy:4.0.33 - https://groovy-lang.org)
-        * Apache Groovy (org.apache.groovy:groovy-nio:4.0.32 - https://groovy-lang.org)
+        * Apache Groovy (org.apache.groovy:groovy-nio:4.0.33 - https://groovy-lang.org)
         * Auto Common Libraries (com.google.auto:auto-common:1.2.1 - https://github.com/google/auto/tree/master/common)
         * AutoService (com.google.auto.service:auto-service-annotations:1.1.1 - https://github.com/google/auto/tree/main/service)
         * AutoService Processor (com.google.auto.service:auto-service:1.1.1 - https://github.com/google/auto/tree/main/service)
-        * EJML (org.ejml:ejml-core:0.45.1 - https://ejml.org/)
+        * EJML (org.ejml:ejml-core:0.46.1 - https://ejml.org/)
         * error-prone annotations (com.google.errorprone:error_prone_annotations:2.50.0 - https://errorprone.info/error_prone_annotations)
         * Guava: Google Core Libraries for Java (com.google.guava:guava:33.7.2-jre - https://github.com/google/guava)
         * Guava InternalFutureFailureAccess and InternalFutures (com.google.guava:failureaccess:1.0.3 - https://github.com/google/guava/failureaccess)
@@ -33,7 +33,7 @@ List of third-party dependencies grouped by their license type.
         * MAT File Library / Core (us.hebi.matlab.mat:mfl-core:0.5.15 - https://github.com/HebiRobotics/MFL/mfl-core)
         * MAT File Library / EJML (us.hebi.matlab.mat:mfl-ejml:0.5.15 - https://github.com/HebiRobotics/MFL/mfl-ejml)
         * SIROCCO ::  Text Table Formatter (org.ow2.sirocco:sirocco-text-table-formatter:1.0 - http://www.ow2.org/sirocco-text-table-formatter)
-        * SnakeYAML (org.yaml:snakeyaml:2.6 - https://bitbucket.org/snakeyaml/snakeyaml)
+        * SnakeYAML (org.yaml:snakeyaml:2.7 - https://codeberg.org/snakeyaml/snakeyaml)
 
     BSD 0-clause License
 
@@ -43,14 +43,14 @@ List of third-party dependencies grouped by their license type.
 
         * Native Library Loader (org.scijava:native-lib-loader:2.5.0 - https://github.com/scijava/native-lib-loader)
         * StAX Utilities Project (net.java.dev.stax-utils:stax-utils:20070216 - http://java.net/projects/stax-utils/)
-        * zstd-jni (com.github.luben:zstd-jni:1.5.7-10 - https://github.com/luben/zstd-jni)
+        * zstd-jni (com.github.luben:zstd-jni:1.5.7-25 - https://github.com/luben/zstd-jni)
 
     BSD 3-clause License
 
         * ANTLR 3 Runtime (org.antlr:antlr-runtime:3.5.3 - http://www.antlr.org)
         * ANTLR 4 Runtime (org.antlr:antlr4-runtime:4.13.2 - https://www.antlr.org/antlr4-runtime/)
         * StringTemplate 4 (org.antlr:ST4:4.3.4 - http://nexus.sonatype.org/oss-repository-hosting.html/ST4)
-        * ThreeTen-Extra (org.threeten:threeten-extra:1.8.0 - https://www.threeten.org/threeten-extra)
+        * ThreeTen-Extra (org.threeten:threeten-extra:1.11.0 - https://www.threeten.org/threeten-extra)
 
     Eclipse Public License - v 2.0, GNU Lesser General Public License v2.1
 
@@ -73,7 +73,7 @@ List of third-party dependencies grouped by their license type.
     MIT License
 
         * apfloat (org.apfloat:apfloat:1.14.0 - http://www.apfloat.org)
-        * FastCSV (de.siegmar:fastcsv:4.3.0 - https://fastcsv.org)
+        * FastCSV (de.siegmar:fastcsv:4.4.0 - https://fastcsv.org)
         * SLF4J API Module (org.slf4j:slf4j-api:2.0.20 - http://www.slf4j.org)
 
     Public Domain
