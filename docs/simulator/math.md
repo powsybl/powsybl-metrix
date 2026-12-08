@@ -320,7 +320,7 @@ $$
 \forall i \in TD, \forall inc \in INCIDENT : td^{+}_{i}, td^{-}_{i}, td^{+}_{i_{inc}}, td^{-}_{i_{inc}}, actTD_{i}^{inc}
 $$
 
-(lcc_var)=
+(hvdc_var)=
 ### HVDC lines
 
 The HVDC lines of the network simulated by METRIX are stored in the set $LCC$.
@@ -333,14 +333,14 @@ Let $i \in LCC$, we denote:
 - and $Lcc_i^{max}$ its maximum power.
 
 The variations of $i$ are represented:
-- in preventive by the **positive** variables $lcc_i^{+}$ and $lcc_i^{-}$;
-- and in curative by the **positive** variables $lcc_{i_{inc}}^{+}$ and $lcc_{i_{inc}}^{-}$ as well as by the
+- in preventive by the **positive** variables $hvdc_i^{+}$ and $hvdc_i^{-}$;
+- and in curative by the **positive** variables $hvdc_{i_{inc}}^{+}$ and $hvdc_{i_{inc}}^{-}$ as well as by the
 boolean variable $actLCC_{i}^{inc}$.
 
 These three variables are linked by the following constraint:
 
 $$
-lcc_{i_{inc}}^{+} + lcc_{i_{inc}}^{-} \leq M \cdot actLCC_{i}^{inc}
+hvdc_{i_{inc}}^{+} + hvdc_{i_{inc}}^{-} \leq M \cdot actLCC_{i}^{inc}
 $$
 
 With $M$ a very large value.
@@ -349,20 +349,20 @@ The variables representing the power variations of the HVDC have the following b
 - If the control is optimized power or optimized AC emulation:
 
 $$
-lcc_i^+ \in [0; max(Lcc_i^{max}-Lcc_i^{0}; 0)]\text{ et }lcc_i^- \in [0; max(Lcc_i^{0}-Lcc_i^{min}; 0)]
+hvdc_i^+ \in [0; max(Lcc_i^{max}-Lcc_i^{0}; 0)]\text{ et }hvdc_i^- \in [0; max(Lcc_i^{0}-Lcc_i^{min}; 0)]
 $$
 
 - Otherwise, it is imposed:
 
 $$
-lcc_i^{+} = lcc_i^{-} = 0
+hvdc_i^{+} = hvdc_i^{-} = 0
 $$
 
 In curative, the bounds for the optimized controls are as follows:
 
 $$
-lcc_i^{+} + lcc_{i_{inc}}^{+} \leq Lcc_i^{max} - Lcc_i^{0}\\
-lcc_i^{-} + lcc_{i_{inc}}^{-} \leq Lcc_i^{0} - Lcc_i^{min}
+hvdc_i^{+} + hvdc_{i_{inc}}^{+} \leq Lcc_i^{max} - Lcc_i^{0}\\
+hvdc_i^{-} + hvdc_{i_{inc}}^{-} \leq Lcc_i^{0} - Lcc_i^{min}
 $$
 
 #### Definition of the costs
@@ -411,7 +411,7 @@ Values: $\forall i \in LCC : Lcc_i^{0}, Lcc_i^{max}, Lcc_i^{min}, \Gamma^{LCC}$
 **Variables**
 
 $$
-\forall i \in LCC, \forall inc \in INCIDENT: lcc_{i}^{+}, lcc_{i}^{-}, lcc_{i_{inc}}^{+}, lcc_{i_{inc}}^{-}
+\forall i \in LCC, \forall inc \in INCIDENT: hvdc_{i}^{+}, hvdc_{i}^{-}, hvdc_{i_{inc}}^{+}, hvdc_{i_{inc}}^{-}
 $$
 
 (parades_var)=
@@ -524,13 +524,13 @@ as interconnections between these synchronous areas, and the power transmitted b
 Hence, $\forall zc \in ZC$:
 
 $$
-\sum_{i \in GROUPE_{zc}}(P_i^0 + p_i^+ + p_i^-) - \sum_{i \in CONSO_{zc}}(C_i^0 - c_i^-) + \sum_{i \in LCC_{zc}^+}(Lcc_i^{0} + lcc_i^ + lcc_i^-) - \sum_{i \in LCC_{zc}^-}(Lcc_i^{0} + lcc_i^ + lcc_i^-) = 0
+\sum_{i \in GROUPE_{zc}}(P_i^0 + p_i^+ + p_i^-) - \sum_{i \in CONSO_{zc}}(C_i^0 - c_i^-) + \sum_{i \in LCC_{zc}^+}(Lcc_i^{0} + hvdc_i^ + hvdc_i^-) - \sum_{i \in LCC_{zc}^-}(Lcc_i^{0} + hvdc_i^ + hvdc_i^-) = 0
 $$
 
 **Objective function**
 
 $$
-min \sum_{i \in GROUPE}(p_i^+ \cdot \Gamma_{i_{ad}}^+ + p_i^- \cdot \Gamma_{i_{ad}}^-) + \sum_{i \in CONSO}(|c_i^-|\cdot \Gamma_i^{conso}) + \sum_{i \in LCC}(lcc_i^+ + lcc_i^-) \cdot \Gamma^{LCC}
+min \sum_{i \in GROUPE}(p_i^+ \cdot \Gamma_{i_{ad}}^+ + p_i^- \cdot \Gamma_{i_{ad}}^-) + \sum_{i \in CONSO}(|c_i^-|\cdot \Gamma_i^{conso}) + \sum_{i \in LCC}(hvdc_i^+ + hvdc_i^-) \cdot \Gamma^{LCC}
 $$
 
 ### Mathematical model of the *Redispatching phase*
@@ -565,7 +565,7 @@ contingency.
 $\forall inc \in INCIDENT, \forall zc \in ZC$:
 
 $$
-\sum_{i \in CURATIF_{inc} \cap GROUPE_{zc}}(p_{i_{inc}}^+ -  p_{i_{inc}}^-) + \sum_{i \in CURATIF_{inc} \cap CONSO_{zc}}c_{i_{inc}}^{-} + \sum_{i \in CURATIF_{inc} \cap LCC_{zc}^{+}}(lcc_{i_{inc}}^+ -  lcc_{i_{inc}}^-) - \sum_{i \in CURATIF_{inc} \cap LCC_{zc}^{-}}(lcc_{i_{inc}}^+ -  lcc_{i_{inc}}^-) = 0
+\sum_{i \in CURATIF_{inc} \cap GROUPE_{zc}}(p_{i_{inc}}^+ -  p_{i_{inc}}^-) + \sum_{i \in CURATIF_{inc} \cap CONSO_{zc}}c_{i_{inc}}^{-} + \sum_{i \in CURATIF_{inc} \cap LCC_{zc}^{+}}(hvdc_{i_{inc}}^+ -  hvdc_{i_{inc}}^-) - \sum_{i \in CURATIF_{inc} \cap LCC_{zc}^{-}}(hvdc_{i_{inc}}^+ -  hvdc_{i_{inc}}^-) = 0
 $$
 
 **N.B.**: Expressed this way, this constraint should be wrong in the case of the loss of a generator, because it maintains the EOD
@@ -696,5 +696,5 @@ $$
 We obtain the following objective function:
 
 $$
-min \sum_{i \in GROUPE} (p_{i}^+ \cdot \Gamma_{i_{red}}^{+} + p_{i}^- \cdot \Gamma_{i_{red}}^{-}) + \sum_{i \in CONSO} (|c_{i}^-| \cdot \Gamma_{i}^{CONSO}) + \sum_{i \in LCC} (lcc_{i}^+ + lcc_{i}^-) \cdot \Gamma^{LCC} + \sum_{i \in TD} (td_{i}^+ + td_{i}^-) \cdot \Gamma^{TD} + \sum_{inc \in INCIDENT} \gamma_{inc}^{tot}
+min \sum_{i \in GROUPE} (p_{i}^+ \cdot \Gamma_{i_{red}}^{+} + p_{i}^- \cdot \Gamma_{i_{red}}^{-}) + \sum_{i \in CONSO} (|c_{i}^-| \cdot \Gamma_{i}^{CONSO}) + \sum_{i \in LCC} (hvdc_{i}^+ + hvdc_{i}^-) \cdot \Gamma^{LCC} + \sum_{i \in TD} (td_{i}^+ + td_{i}^-) \cdot \Gamma^{TD} + \sum_{inc \in INCIDENT} \gamma_{inc}^{tot}
 $$
