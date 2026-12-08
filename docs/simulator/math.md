@@ -361,8 +361,8 @@ $$
 In curative, the bounds for the optimized controls are as follows:
 
 $$
-hvdc_i^{+} + hvdc_{i_{inc}}^{+} \leq Lcc_i^{max} - Lcc_i^{0}\\
-hvdc_i^{-} + hvdc_{i_{inc}}^{-} \leq Lcc_i^{0} - Lcc_i^{min}
+hvdc_i^{+} + hvdc_{i_{inc}}^{+} \leq hvdc_i^{max} - hvdc_i^{0}\\
+hvdc_i^{-} + hvdc_{i_{inc}}^{-} \leq hvdc_i^{0} - hvdc_i^{min}
 $$
 
 #### Definition of the costs

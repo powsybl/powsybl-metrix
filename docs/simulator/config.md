@@ -41,7 +41,7 @@ In this mode:
  - If generators or loads are declared as available for curative actions, they are ignored
  - There is no constraint detection phase
 
-### Optimal Power Load Flow without redispatching (OPF w/o redispatching)
+### Optimal Power Flow without redispatching (OPF w/o redispatching)
 This mode does not allow Metrix-simulator to perform redispatching (modifying injections and loads) but it
 tends to minimize the violations of the various constraints by using topological remedial actions,
 by modifying the phase shifts of the phase tap changers, or by modifying the flows on the HVDC lines.
@@ -58,12 +58,12 @@ In this mode:
 - Slack variables are added for every constraint with a type other than `CONTRAINTE_EMUL_AC_N`,
 `CONTRAINTE_EMULATION_AC` or `CONTRAINTE_ACTIVATION`.
 
-### Optimal Power Load Flow (OPF)
+### Optimal Power Flow (OPF)
 This mode can use all possible actions (redispatching in addition to the actions described in the previous
 chapter) in order to minimize, at the lowest cost, the constraint violations.
 For this mode: `MODECALC = 0`.
 
-### Optimal Power Load Flow with overload (OPF with overload)
+### Optimal Power Flow with overload (OPF with overload)
 This mode works like the previous one; however, if no solution is found the program does not return an error,
 but results with overload.
 For this mode: `MODECALC = 3`.
