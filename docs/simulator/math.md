@@ -15,7 +15,7 @@ b { color: blue}
 The contingencies are listed in the container $INCIDENT$. We denote by $inc$ an element of this list.
 A contingency can cause:
 - the opening of a certain number of lines $DEFAUTQUAD_{inc}$;
-- the opening of a certain number of LCCs $DEFAUTLCC_{inc}$;
+- the opening of a certain number of HVDC lines $DEFAUTLCC_{inc}$;
 - and/or the shutdown of some generators $DEFAUTGRP_{inc}$.
 
 At the same time, in order to fix this contingency, some curative means may be used. They are stored in
@@ -321,9 +321,9 @@ $$
 $$
 
 (lcc_var)=
-### HVDC lines (LCC)
+### HVDC lines
 
-The LCCs of the network simulated by METRIX are stored in the set $LCC$.
+The HVDC lines of the network simulated by METRIX are stored in the set $LCC$.
 
 #### Variables and bounds
 
@@ -345,7 +345,7 @@ $$
 
 With $M$ a very large value.
 
-The variables representing the power variations of the LCC have the following bounds:
+The variables representing the power variations of the HVDC have the following bounds:
 - If the control is optimized power or optimized AC emulation:
 
 $$
@@ -366,16 +366,16 @@ lcc_i^{-} + lcc_{i_{inc}}^{-} \leq Lcc_i^{0} - Lcc_i^{min}
 $$
 
 #### Definition of the costs
-Regarding the cost, the LCCs all have the same preventive usage cost $\Gamma^{LCC}$, defined in
+Regarding the cost, the HVDC lines all have the same preventive usage cost $\Gamma^{LCC}$, defined in
 the METRIX parameters. In curative, this cost is weighted by the probability of occurrence of the contingency, and therefore depends
 on each contingency.
 
 #### Link between synchronous areas
-Let $\forall zc \in ZC$, $LCC_{zc}^+$ be the set of LCCs carrying power from the synchronous area $zc$ to
-another synchronous area. Likewise, $LCC_{zc}^-$ is the set of LCCs drawing power from the synchronous area
+Let $\forall zc \in ZC$, $LCC_{zc}^+$ be the set of HVDC lines carrying power from the synchronous area $zc$ to
+another synchronous area. Likewise, $LCC_{zc}^-$ is the set of HVDC lines drawing power from the synchronous area
 $zc$ to send it to another synchronous area.
 
-#### LCC in AC emulation
+#### HVDC in AC emulation
 The fictitious PST can never act in preventive: $\forall inc \in INCIDENT$, an activation constraint links the
 preventive variables of the PST to the curative activation variable of the same PST on this contingency ($actLCC_{inc}^i$); and
 this activation variable is fixed at $0$, preventing any variation of the preventive variables. Later, if
@@ -392,7 +392,7 @@ The activation variable is fixed at $0$, unless the quadripole *quad0* is constr
 variable is free to change its value.
 
 This fictitious PST will have a zero usage cost. It will have the same preventive bounds as normal PSTs, with
-max and min powers coming from the LCC in AC emulation. It will also have the following curative bounds:
+max and min powers coming from the HVDC in AC emulation. It will also have the following curative bounds:
 
 $$
 0 \leq td_{i_{inc}}^+ \leq td_i^{max}\text{ et }0\leq td_{i_{in}}^- \leq -td_i^{min}
@@ -539,7 +539,7 @@ During this phase, we add the consideration of the network via the management of
 data, variables and constraints of the *Adequacy* problem are kept and we add some elements to them: **none
 of the previous constraints is affected**. <o>Only the value of some parameters may be modified.</o>
 
-As a result, flow constraints appear, but also constraints on the PSTs, LCCs, remedial actions and contingencies.
+As a result, flow constraints appear, but also constraints on the PSTs, HVDC lines, remedial actions and contingencies.
 
 #### Constraints
 

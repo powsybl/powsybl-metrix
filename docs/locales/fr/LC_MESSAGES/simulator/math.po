@@ -46,7 +46,7 @@ msgstr "l'ouverture d'un certain nombre de lignes $DEFAUTQUAD_{inc}$ ;"
 
 #: ../../simulator/math.md:18 a718e51cddea44ecb8670c14100e1f63
 #, python-brace-format
-msgid "the opening of a certain number of LCCs $DEFAUTLCC_{inc}$;"
+msgid "the opening of a certain number of HVDC lines $DEFAUTLCC_{inc}$;"
 msgstr "l'ouverture d'un certain nombre de LCCs $DEFAUTLCC_{inc}$ ;"
 
 #: ../../simulator/math.md:19 9439b9ff713d4527841a7712b3cb5371
@@ -803,7 +803,7 @@ msgstr "Lignes à Courant Continu (LCC)"
 
 #: ../../simulator/math.md:326 d85b25a4c6b94fadbde39cbd5d864065
 msgid ""
-"The LCCs of the network simulated by METRIX are stored in the set $LCC$."
+"The HVDC lines of the network simulated by METRIX are stored in the set $LCC$."
 msgstr ""
 "Les LCCs du réseau simulé par METRIX sont stockées dans l'ensemble $LCC$."
 
@@ -915,7 +915,7 @@ msgstr ""
 #: ../../simulator/math.md:369 3abdb164f8e54c3181c251b8cef4ce5a
 #, python-brace-format
 msgid ""
-"Regarding the cost, the LCCs all have the same preventive usage cost "
+"Regarding the cost, the HVDC lines all have the same preventive usage cost "
 "$\\Gamma^{LCC}$, defined in the METRIX parameters. In curative, this cost is"
 " weighted by the probability of occurrence of the contingency, and therefore"
 " depends on each contingency."
@@ -932,9 +932,9 @@ msgstr "Lien entre zones synchrones"
 #: ../../simulator/math.md:374 2755cb667a3d4dda9dd672a484d3f6e3
 #, python-brace-format
 msgid ""
-"Let $\\forall zc \\in ZC$, $LCC_{zc}^+$ be the set of LCCs carrying power "
+"Let $\\forall zc \\in ZC$, $LCC_{zc}^+$ be the set of HVDC lines carrying power "
 "from the synchronous area $zc$ to another synchronous area. Likewise, "
-"$LCC_{zc}^-$ is the set of LCCs drawing power from the synchronous area $zc$"
+"$LCC_{zc}^-$ is the set of HVDC lines drawing power from the synchronous area $zc$"
 " to send it to another synchronous area."
 msgstr ""
 "Notons $\\forall zc \\in ZC$ , $LCC_{zc}^+$ l’ensemble des LCCs transportant"
@@ -943,7 +943,7 @@ msgstr ""
 "zone synchrone $zc$ pour l’envoyer vers une autre zone synchrone."
 
 #: ../../simulator/math.md:378 4f9e97382a28417fbd335f0c201110fe
-msgid "LCC in AC emulation"
+msgid "HVDC in AC emulation"
 msgstr "LCC en émulation AC"
 
 #: ../../simulator/math.md:379 83e9aec74e914a41be37a40b2e54110a
@@ -992,7 +992,7 @@ msgstr ""
 msgid ""
 "This fictitious PST will have a zero usage cost. It will have the same "
 "preventive bounds as normal PSTs, with max and min powers coming from the "
-"LCC in AC emulation. It will also have the following curative bounds:"
+"HVDC in AC emulation. It will also have the following curative bounds:"
 msgstr ""
 "Ce TD fictif aura un coût d’utilisation nul. Il aura le même encadrement en "
 "préventif que les TDs normaux, avec des puissances max et min issues de la "
@@ -1345,7 +1345,7 @@ msgstr ""
 #: ../../simulator/math.md:542 ccf0052965f34830aca8672c0e670a0f
 msgid ""
 "As a result, flow constraints appear, but also constraints on the PSTs, "
-"LCCs, remedial actions and contingencies."
+"HVDC lines, remedial actions and contingencies."
 msgstr ""
 "De ce fait, les contraintes de transit apparaissent, mais aussi sur les TDs,"
 " LCCs, parades et incidents."

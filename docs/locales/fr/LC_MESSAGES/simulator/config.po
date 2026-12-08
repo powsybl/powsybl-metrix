@@ -38,18 +38,18 @@ msgstr "Load Flow (LF)"
 
 #: ../../simulator/config.md:14 ../../simulator/config.md:44
 #: 24f5cd7e260e4e2a8d9ef70b992a652b d5bb5bc0e5b440429ab0810282bce8ef
-msgid "Optimal Power Load Flow without redispatching (OPF w/o redispatching)"
-msgstr "Optimal Power Load Flow sans redispatching (OPF w/o redispatching)"
+msgid "Optimal Power Flow without redispatching (OPF w/o redispatching)"
+msgstr "Optimal Power Flow sans redispatching (OPF w/o redispatching)"
 
 #: ../../simulator/config.md:15 ../../simulator/config.md:61
 #: 7e221220b07549889a52c9bb69c6c966 f5098facf96a49dca885cb1f9807a2bc
-msgid "Optimal Power Load Flow (OPF)"
-msgstr "Optimal Power Load Flow (OPF)"
+msgid "Optimal Power Flow (OPF)"
+msgstr "Optimal Power Flow (OPF)"
 
 #: ../../simulator/config.md:16 ../../simulator/config.md:66
 #: 0ff155e531fb473596530df8b26ba8aa b342c423dd0a4a0ba95b6a4de2dd258b
-msgid "Optimal Power Load Flow with overload (OPF with overload)"
-msgstr "Optimal Power Load Flow avec surcharge (OPF with overload)"
+msgid "Optimal Power Flow with overload (OPF with overload)"
+msgstr "Optimal Power Flow avec surcharge (OPF with overload)"
 
 #: ../../simulator/config.md:18 952af30a77a84136b3be4b2fec39ab5d
 msgid "For all these modes, the first steps are:"
@@ -84,22 +84,22 @@ msgid "The different types of constraints are:"
 msgstr "Les différents types de contraintes sont :"
 
 #: ../../simulator/config.md:27 65c1a801174343c4bb8c67562b569aa2
-msgid "`CONTRAINTE_EMUL_AC_N = 1`: N constraint on a fictitious quadripole"
+msgid "`CONTRAINTE_EMUL_AC_N = 1`: N constraint on a fictitious branch"
 msgstr "`CONTRAINTE_EMUL_AC_N = 1` : contrainte en N sur un quadripôle fictif"
 
 #: ../../simulator/config.md:28 accfa5f865e54938957c09c4e239d508
 msgid ""
-"`CONTRAINTE_EMULATION_AC = 2`: N-k constraint on a fictitious quadripole"
+"`CONTRAINTE_EMULATION_AC = 2`: N-k constraint on a fictitious branch"
 msgstr ""
 "`CONTRAINTE_EMULATION_AC = 2` : contrainte en N-k sur un quadripôle fictif"
 
 #: ../../simulator/config.md:29 7c8dae6b6e684c639eb5cf8002afaae9
-msgid "`CONTRAINTE_N = 3`: N constraint on a non-fictitious quadripole"
+msgid "`CONTRAINTE_N = 3`: N constraint on a non-fictitious branch"
 msgstr "`CONTRAINTE_N = 3` : contrainte en N sur un quadripôle non-fictif"
 
 #: ../../simulator/config.md:30 9e726ee0eee94182be0ced2c2377f2a1
 msgid ""
-"`CONTRAINTE_N_MOINS_K = 4`: N-k constraint on a non-fictitious quadripole"
+"`CONTRAINTE_N_MOINS_K = 4`: N-k constraint on a non-fictitious branch"
 msgstr ""
 "`CONTRAINTE_N_MOINS_K = 4` : contrainte en N-k sur un quadripôle non-fictif"
 

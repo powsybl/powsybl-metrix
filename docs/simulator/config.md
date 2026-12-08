@@ -11,9 +11,9 @@ y { color: yellow}
 
 There are 4 launch modes:
 - Load Flow (LF)
-- Optimal Power Load Flow without redispatching (OPF w/o redispatching)
-- Optimal Power Load Flow (OPF)
-- Optimal Power Load Flow with overload (OPF with overload)
+- Optimal Power Flow without redispatching (OPF w/o redispatching)
+- Optimal Power Flow (OPF)
+- Optimal Power Flow with overload (OPF with overload)
 
 For all these modes, the first steps are:
 - building the Jacobian matrix and its LU factorization
@@ -24,10 +24,10 @@ For all these modes, the first steps are:
   * computing the LODFs and PTDFs
 
 The different types of constraints are:
-- `CONTRAINTE_EMUL_AC_N = 1`: N constraint on a fictitious quadripole
-- `CONTRAINTE_EMULATION_AC = 2`: N-k constraint on a fictitious quadripole
-- `CONTRAINTE_N = 3`: N constraint on a non-fictitious quadripole
-- `CONTRAINTE_N_MOINS_K = 4`: N-k constraint on a non-fictitious quadripole
+- `CONTRAINTE_EMUL_AC_N = 1`: N constraint on a fictitious branch
+- `CONTRAINTE_EMULATION_AC = 2`: N-k constraint on a fictitious branch
+- `CONTRAINTE_N = 3`: N constraint on a non-fictitious branch
+- `CONTRAINTE_N_MOINS_K = 4`: N-k constraint on a non-fictitious branch
 - `CONTRAINTE_PARADE = 5`: constraint on a remedial action
 - `CONTRAINTE_ACTIVATION = 6`: remedial action activation constraint
 - `CONTRAINTE_NON_DEF = -1`: undefined constraint
@@ -92,7 +92,7 @@ the case of an OPF without redispatching or an OPF with overload)
 
 ## Topological remedial action in N
 
-Using topological remedial actions in N is theoretically not possible. However, the behavior of a topological remedial action in N can be approximated by using a topological remedial action on an element very far from the study area. 
+Using topological remedial actions in N is theoretically not possible. However, the behavior of a topological remedial action in N can be approximated by using a topological remedial action on an element very far from the study area.
 
 ## ITAM thresholds
 

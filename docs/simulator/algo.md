@@ -138,7 +138,7 @@ Problem**.
 The [diagram below](#algo-redis_fig) shows the preventive part of this second problem: after the grid is balanced, the
 threshold constraints of the lines are added, which causes the overload of a line. So that its threshold is not
 exceeded, we modify the generation of the generators while maintaining the supply – demand balance, which results in an
-extra cost of €200.
+extra cost of 200€.
 
 ```{figure} img/redis_phase.png
 :name: algo-redis_fig
@@ -190,7 +190,7 @@ appear.
 Micro-iterations process
 ```
 
-The detailed flow of this loop — security criteria checked, available means of action,
+A detailed description of this loop — security criteria checked, available means of action,
 computation modes, then implementation details — is covered in the section
 {ref}`micro-iterations` at the end of the document.
 
@@ -200,15 +200,15 @@ To satisfy the grid constraints during the *Redispatching phase*, we use prevent
 modify the grid before contingencies occur, so that they do not cause failures)
 and curative actions (to correct the failures that occurred and keep satisfying the load).
 
-Among these actions are the modification of generator generation and load shedding, just as
+These measures include adjusting power generation and load shedding, just as
 in the *Adequacy phase*. But there is also the use of **Phase Tap Changers** (PSTs), **HVDC
-Lines** (LCCs) and **Topological Remedial Actions**.
+Lines** and **Topological Remedial Actions**.
 
 PSTs are used to modify the phase on the lines on which they are installed, and thus to change the ratio
 $\frac{\text{active power}}{\text{reactive power}}$. In other words, they make it possible to adjust the “power”
 flowing on the lines, without touching generation or load.
 
-The name of LCCs is fairly explicit: these lines do not carry alternating current. As with
+The name of HVDC lines is fairly explicit: these lines do not carry alternating current. As with
 PSTs, we can adjust the power flowing through them. They thus make it possible to transfer an adjustable power
 between two nodes, and notably between two synchronous areas (i.e. two sets of nodes with different alternating
 characteristics).
@@ -277,7 +277,7 @@ This approximation therefore makes it possible to obtain a **linear relationship
 
 In METRIX, we reason in terms of powers and not angles; but we deduce the latter from the former
 thanks to the PTDF coefficients in the DC approximation. We can then compute the flow on each
-line from the generation of the generators.
+line based on the power generation of the units.
 
 In return, we have no information on the reactive flow of the lines, on voltage drops, on
 “maximum transmissible power” problems, etc. Losses are not modelled on the lines: the flow
@@ -348,7 +348,7 @@ We will now present the modelling of the grid elements and of the optimization p
 To do so, we will focus on **a single variant**.
 
 ### Synchronous areas
-All the grid elements (generators, loads, PSTs, LCCs) are linked to one or more nodes. Each node is
+All the grid elements (generators, loads, PSTs, HVDC lines) are linked to one or more nodes. Each node is
 part of a single synchronous area, and each synchronous area contains several thousand of them. Let $ZC$ denote the set
 of synchronous areas of the grid.
 
@@ -383,8 +383,8 @@ The start-up cost of generators is not taken into account by METRIX.
 See [Generation variables](#prod_var)
 
 #### Sign convention
-Let there be an upward cost $\Gamma^{+}$ and a downward cost $\Gamma^{-}$. If we increase the generation of the generator
-by $P^{+}$, it will cost $\Gamma^{+} \times P^{+}$. If we decrease the generation by $P^{-}$ ($P^{-} \geq 0$), it will
+Let there be an upward cost $\Gamma^{+}$ and a downward cost $\Gamma^{-}$. If we increase the generating unit's output
+by $P^{+}$, it will cost $\Gamma^{+} \times P^{+}$. If we lower the unit's output by $P^{-}$ ($P^{-} \geq 0$), it will
 cost $\Gamma^{-} \times P^{-}$.
 
 With a positive cost, it “costs” to modify a generation. With a negative cost, it “pays” to modify
@@ -440,28 +440,28 @@ See [Load variables](#conso_var)
 #### Phase Tap Changers
 
 ##### Modelling
-In METRIX, a PST is linked to a quadripole and serves as a power exchanger between the two nodes of said quadripole:
-it draws power from one node to send it to another.
+In METRIX, a PST is associated with a branch and acts as a power transfer element between the two nodes of that network:
+it draws power from one node and transfers it to the other.
 
 To properly understand how PSTs work, one must first understand that METRIX uses powers
 to perform its computations, whereas PSTs work with angles, by modifying the phase shift of the electrical signal.
-However, changing the phase shift amounts to changing the active power of said electrical signal, through a simple
+However, changing the phase shift amounts to changing the active power of that electrical signal, through a simple
 multiplication:
 
 $$
-Puissance = angle \cdot \frac{\pi}{180} \cdot U^2 \cdot Y_{i,j}
+Power = angle \cdot \frac{\pi}{180} \cdot U^2 \cdot Y_{i,j}
 $$
 
-With $U^2$ and $Y_{i,j}$ the voltage and impedance values of the quadripole supporting the PST, which are parameters
-in METRIX. Since we will be speaking of angles or powers to describe the operation of
+With $U^2$ and $Y_{i,j}$ the reference voltage and admittance values of the fictitious branch carrying the PST (see below),
+which are parameters in METRIX. Since we will be speaking of angles or powers to describe the operation of
 PSTs, in order not to be confused, it suffices to remember that the two are proportional according to this formula.
 
-For METRIX computations, the quadripole supporting the PST will be split into two quadripoles in series. Let us name
-***quad*** the initial quadripole, with $(y, r)$ its impedance and its resistance. It links the nodes *Or* and *Dest*
-(i.e. origin and destination). We then create a **fictitious node** *Nf* as well as a **fictitious quadripole**
-***quadFictif***, going from node *Or* to node *Nf* and with characteristics $(y/0.1, 0)$. At the same time, we modify
+For the METRIX computations, the branch carrying the PST is split into two branches in series. Let ***quad*** denote the
+initial branch, with $(y, r)$ its admittance and its resistance. It links the nodes *Or* and *Dest*
+(i.e. origin and destination). We then create a **fictitious node** *Nf* and a **fictitious branch**
+***quadFictif***, going from node *Or* to node *Nf*, with characteristics $(y/0.1, 0)$. At the same time, we modify
 *quad* so that it goes from node *Nf* to node *Dest*. We also modify its characteristics so that they
-become $(y/0.9, r)*.
+become $(y/0.9, r)$.
 
 ```{figure} img/quad.png
 :name: quad_fig
@@ -472,7 +472,7 @@ become $(y/0.9, r)*.
 Transformation of the PST from the data to the modelling in METRIX
 ```
 
-The PST is carried by *quadFictif*, and therefore provides the phase shift. The real quad *quad* provides the reactance part.
+The PST is carried by *quadFictif*, and therefore provides the phase shift. The real branch *quad* provides the reactance part.
 The losses related to r are computed a posteriori, when the solution is displayed.
 
 **N.B.**: PSTs are carried by lines. Since the latter are ignored in the *Adequacy phase*, PSTs play no
@@ -494,38 +494,38 @@ See [PST variables](#td_var)
 
 #### HVDC lines
 
-HVDC lines (or LCCs) make it possible to carry direct current, rather than alternating current
-like traditional quadripoles. An LCC is described by:
+HVDC lines make it possible to carry direct current, rather than alternating current
+like traditional branches. An HVDC line is described by:
 - Two converters, each converter being located between an AC node and a DC node;
 - and a line between the two DC nodes.
 
-Thus, an LCC line links two AC nodes:
+Thus, an HVDC line links two AC nodes:
 
 ```{figure} img/lcc_AC_DC.png
 :name: lcc_AC_DC_fig
-:alt: Descriptive diagram of an LCC
+:alt: Descriptive diagram of an HVDC line
 :width: 600px
 :align: center
 
-Descriptive diagram of an LCC
+Descriptive diagram of an HVDC line
 ```
 
 An HVDC line is simulated, by METRIX, as two injections on the origin AC node (node 1) and end AC node (node 2):
 
 ```{figure} img/lcc_injection.png
 :name: lcc_injection_fig
-:alt: Descriptive diagram of the simulation of an LCC by METRIX
+:alt: Descriptive diagram of the simulation of an HVDC line by METRIX
 :width: 600px
 :align: center
 
-Descriptive diagram of the simulation of an LCC by METRIX
+Descriptive diagram of the simulation of an HVDC line by METRIX
 ```
 
 The sign convention for the power flowing through a converter station is as follows: when a
 setpoint of $n$ MW is given on station 1, this amounts to transferring $n$ MW from 1 to 2, which is equivalent
 to a withdrawal of $n$ MW from station 1 and an injection of $n$ MW into station 2.
 
-An LCC can be controlled in different ways: in power or in AC emulation (see parameters `DCNDROOP` and
+An HVDC line can be controlled in different ways: in setpoint or in AC emulation (see parameters `DCNDROOP` and
 `DCDROOPK`). Moreover, for both these control types, the control can be imposed (the flow power is then
 fixed), or optimized (the flow power can vary, at least in preventive during the *Redispatching phase*).
 
@@ -533,11 +533,11 @@ $P_0$ being the setpoint power on the line, it may or may not be modified depend
 
 HVDC losses are computed a posteriori (see [Losses computed a posteriori](#posteriori_losses)).
 
-See [LCC variables](#lcc_var)
+See [HVDC variables](#lcc_var)
 
 ##### Link between synchronous areas
-Since LCCs serve as a link between two nodes and carry direct current, they can also be used as
-interconnections between different synchronous areas (unlike classical quadripoles).
+Since HVDC lines serve as a link between two nodes and carry direct current, they can also be used as
+interconnections between different synchronous areas (unlike classical branches).
 
 ##### HVDC lines controlled in AC emulation
 
@@ -547,31 +547,31 @@ respect the previous constraint. The PST ensures that the value of the overall f
 between $P_{min}$ and $P_{max}$. The value of $P_0$, for its part, can be fixed or optimized by METRIX
 (see parameter *`DCREGPUI`*).
 
-**Modelling of LCCs in AC emulation**
-For an LCC in AC emulation, a fictitious quadripole (named *quad0*) is associated with it, with the same origin and
-destination nodes. The resistance of this quadripole is zero and its admittance is determined by a parameter provided
-individually for each LCC in AC emulation. We then associate with this quadripole a fictitious PST with
+**Modelling of HVDC lines in AC emulation**
+For an HVDC in AC emulation, a fictitious branch (named *quad0*) is associated with it, with the same origin and
+destination nodes. The resistance of this branch is zero and its admittance is determined by a parameter provided
+individually for each HVDC in AC emulation. We then associate with this branch a fictitious PST with
 optimized angle control, which therefore causes the creation of a new fictitious node *Nf* and of a (doubly) fictitious
-quadripole *quad1*. The diagram below summarizes this situation.
+branch *quad1*. The diagram below summarizes this situation.
 
 ```{figure} img/lcc_model.png
 :name: lcc_model_fig
-:alt: Modelling of LCCs in AC emulation in METRIX
+:alt: Modelling of HVDC lines in AC emulation in METRIX
 :width: 600px
 :align: center
 
-Modelling of LCCs in AC emulation in METRIX
+Modelling of HVDC lines in AC emulation in METRIX
 ```
 
-The quadripole *quad0* and the LCC will form an element to be monitored in $N$ and in $N-k$. As for the fictitious PST, it will be made
+The branch *quad0* and the HVDC will form an element to be monitored in $N$ and in $N-k$. As for the fictitious PST, it will be made
 available in curative for all the simulated contingencies.
 
-**In summary**: LCCs make it possible to carry a chosen power from one node to another (and possibly from one
+**In summary**: HVDC lines make it possible to carry a chosen power from one node to another (and possibly from one
 synchronous area to another). This can for example avoid overloads on adjacent lines.
 
 ### Contingencies
 
-The solution found by METRIX (generation plan and load shedding) must be robust to a list of contingencies given as
+The solution found by METRIX (generation dispatch and load shedding) must be robust to a list of contingencies given as
 input. We distinguish line contingencies and generator contingencies.
 
 See [Contingency variables](#inc_var)
@@ -761,9 +761,9 @@ any time, generation and load must be equal.
 Let us name $U_w$ the column matrix of preventive actions and $V_w$ the column matrix of curative actions for
 variant $w$. These two matrices contain the variables representing the changes in generator generation, in
 load of the consumption zones, in phase shift of the Phase Tap Changers (PSTs) of the grid and in flow of the HVDC
-Lines (LCCs). $V_w$ will also contain the boolean variables for activating topological remedial actions.
+lines. $V_w$ will also contain the boolean variables for activating topological remedial actions.
 Denoting $p_i$, $c_i$, $td_i$, $lcc_i$, $prd_i$ the values of generation, load, phase shift of
-PSTs, flow on LCCs and remedial action activation, and denoting $n_1$, $n_2$, $n_3$, $n_4$, $n_5$ their
+PSTs, flow on HVDC lines and remedial action activation, and denoting $n_1$, $n_2$, $n_3$, $n_4$, $n_5$ their
 cardinalities, we can formulate $U_w$ and $V_w$ as follows:
 $$
 U_w=(p_1, …, p_{n_1}, c_1, …, c_{n_2}, td_1, …, td_{n_3}, lcc_1, …, lcc_{n_4}, 0, …, 0)^t \\
