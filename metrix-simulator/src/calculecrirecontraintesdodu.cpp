@@ -289,14 +289,12 @@ void Calculer::ajoutRedispatchCostOffsetConsos()
     for (auto cIt = res_.consos_.cbegin(); cIt != res_.consos_.end(); ++cIt) {
         const auto& conso = cIt->second;
         if (conso->numVarConso_ >= 0) {
-            if (conso->valeur_ >= 0) {
-                pbCoutLineaire_[conso->numVarConso_] = std::max(conso->cout_ + config.redispatchCostOffset(), config.noiseCost());
-                pbCoutLineaireSansOffset_[conso->numVarConso_] = conso->cout_;
-            } else {
-                // consumption cost is negative so we use min instead of max to compare to cost noise
-                pbCoutLineaire_[conso->numVarConso_] = -(std::min(conso->cout_ + config.redispatchCostOffset(), -config.noiseCost()));
-                pbCoutLineaireSansOffset_[conso->numVarConso_] = conso->cout_;
-            }
+            // Shedding variable lies in [0, seuil*C] for C >= 0 and in [seuil*C, 0] for C < 0:
+            // the cost sign follows the load sign so that shedding is always penalized
+            const double sign = conso->valeur_ >= 0 ? 1. : -1.;
+            pbCoutLineaire_[conso->numVarConso_]
+                = sign * std::max(conso->cout_ + config.redispatchCostOffset(), config.noiseCost());
+            pbCoutLineaireSansOffset_[conso->numVarConso_] = sign * conso->cout_;
         }
     }
 }
@@ -2213,10 +2211,10 @@ int Calculer::detectionContraintes(const std::vector<double>& secondMembre /*pha
                  || config::configuration().computationType()
                         == config::Configuration::ComputationType::OPF_WITH_OVERLOAD)
                 && elemAS->ecarts_.find(SITU_N) != elemAS->ecarts_.end()) {
-                LOG(debug) << metrix::log::verbose_constraints << "Contrainte N deja entree dans le probleme pour "
-                           << elemAS->nom_ << " (ecart = " << pbX_[elemAS->ecarts_.find(SITU_N)->second] << ")";
                 int varEcart = elemAS->ecarts_.find(SITU_N)->second;
                 if (varEcart != -1) {
+                    LOG(debug) << metrix::log::verbose_constraints << "Contrainte N deja entree dans le probleme pour "
+                               << elemAS->nom_ << " (ecart = " << pbX_[varEcart] << ")";
                     elemAS->depassementEnN_ = fabs(pbX_[varEcart]);
                 }
                 continue; // on a deja une variable d'ecart pour cette contrainte

@@ -442,9 +442,9 @@ curative or of contingencies that generated a maximum flow on contingency (see [
 |:-----------------------|:-----|:-----|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name of the vertex     | C    |      |                                                                                                                                                                                                                 |
 | Demand                 | R    | MW   | Sum of the loads at this vertex                                                                                                                                                                                 |
-| Loss of load HR        | R    | MW   | Preventive load shedding during balancing (positive value) |
+| Loss of load HR        | R    | MW   | Preventive load shedding during balancing (positive value), with the same sign as the load: negative for a negative load (injection), in which case the injected power is reduced by the absolute value |
 | Loss of load cost HR   | R    |      | Cost of the preventive load shedding during balancing (result only present if the `--all-outputs` option is given when launching METRIX simulator)                                                              |
-| Loss of load AR        | R    | MW   | Network-related preventive load shedding (positive value), in addition to any load shedding due to the lack of generation |
+| Loss of load AR        | R    | MW   | Network-related preventive load shedding, with the same sign as the load (see Loss of load HR), in addition to any load shedding due to the lack of generation |
 | Loss of load cost AR   | R    |      | Cost of the network-related preventive load shedding (result only present if the `--all-outputs` option is given when launching METRIX simulator) |
 
 **Note**: if the `--all-outputs` option is given when launching METRIX simulator and there is no modifiable load then all the fields, except the name, are *0*.
