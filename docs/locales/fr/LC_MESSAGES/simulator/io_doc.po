@@ -2560,8 +2560,12 @@ msgid "Loss of load HR"
 msgstr "Défaillance HR"
 
 #: ../../simulator/io_doc.md 9cca9476c6c0463d9c3ee9ffccf763ec
-msgid "Preventive load shedding during balancing (positive value)"
-msgstr "Délestage préventif lors de l'équilibrage (valeur positive)"
+msgid "Preventive load shedding during balancing (positive value), with the same "
+"sign as the load: negative for a negative load (injection), in which case the "
+"injected power is reduced by the absolute value"
+msgstr "Délestage préventif lors de l'équilibrage, du même signe que la "
+"consommation : négatif pour une consommation négative (injection), dont la "
+"puissance injectée est alors réduite de la valeur absolue"
 
 #: ../../simulator/io_doc.md 08700bdf13344fe58d0f8b89d67ea8f2
 msgid "Loss of load cost HR"
@@ -2582,11 +2586,11 @@ msgstr "Défaillance AR"
 
 #: ../../simulator/io_doc.md 0f8c0fe0329f4b4e94012333df1bbb38
 msgid ""
-"Network-related preventive load shedding (positive value), in addition to "
-"any load shedding due to the lack of generation"
+"Network-related preventive load shedding, with the same sign as the load "
+"(see Loss of load HR), in addition to any load shedding due to the lack of generation"
 msgstr ""
-"Délestage préventif lié au réseau (valeur positive), en plus de l'éventuel "
-"délestage dû au manque de production"
+"Délestage préventif lié au réseau, du même signe que la consommation (cf. "
+"Défaillance HR), en plus de l'éventuel délestage dû au manque de production"
 
 #: ../../simulator/io_doc.md 08700bdf13344fe58d0f8b89d67ea8f2
 msgid "Loss of load cost AR"
