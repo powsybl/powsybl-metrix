@@ -1,4 +1,4 @@
-# 
+#
 # Copyright (c) 2021, RTE (http://www.rte-france.com)
 # See AUTHORS.txt
 # All rights reserved.
@@ -6,7 +6,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, you can obtain one at http://mozilla.org/MPL/2.0/.
 # SPDX-License-Identifier: MPL-2.0
-# 
+#
 
 MESSAGE("General purpose tests...")
 
@@ -40,3 +40,4 @@ endif()
 metrix_test_no_check("transits_sur_incidents" 1) # no output check because of random display order
 metrix_test("redispatching_offset" 3)
 metrix_test("redispatching_offset_charge_negative" 2)
+metrix_test("bilans_zonaux" 2)
