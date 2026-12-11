@@ -310,7 +310,7 @@ class TimeSeriesDslLoader {
         LogDslLoader logDslLoader = new LogDslLoader(scriptLogConfig.withSection( MAPPING_SCRIPT_SECTION))
         bind(binding, network, store, dataTableStore, parameters, config, loader, logDslLoader, computationRange)
 
-        if (scriptLogConfig != null && scriptLogConfig.getWriter() != null) {
+        if (scriptLogConfig != null && scriptLogConfig.isWithOutput() && scriptLogConfig.getWriter() != null) {
             binding.out = scriptLogConfig.getWriter()
         }
 

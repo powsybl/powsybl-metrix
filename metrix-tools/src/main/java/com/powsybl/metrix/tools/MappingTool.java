@@ -249,7 +249,7 @@ public class MappingTool implements Tool {
                 TimeSeriesDslLoader dslLoader = new TimeSeriesDslLoader(reader, mappingFile.getFileName().toString());
                 Stopwatch stopwatch = Stopwatch.createStarted();
                 network.addListener(new NetworkTopographyChangeNotifier("extern tool", logger));
-                ScriptLogConfig scriptLogConfig = new ScriptLogConfig(scriptLogWriter);
+                ScriptLogConfig scriptLogConfig = new ScriptLogConfig(scriptLogWriter).withOutput(true);
                 config = dslLoader.load(network, mappingParameters, store, new DataTableStore(), scriptLogConfig, computationRange);
                 context.getOutputStream().println("Mapping done in " + stopwatch.elapsed(TimeUnit.MILLISECONDS) + " ms");
             }

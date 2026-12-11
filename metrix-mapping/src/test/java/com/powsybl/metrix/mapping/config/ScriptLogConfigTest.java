@@ -201,6 +201,17 @@ class ScriptLogConfigTest {
     }
 
     @Test
+    void testWithOutput() {
+        // GIVEN
+        ScriptLogConfig scriptLogConfig = new ScriptLogConfig();
+        // WHEN
+        ScriptLogConfig scriptLogConfigWith = scriptLogConfig.withOutput(true);
+        // THEN
+        assertEquals(scriptLogConfig, scriptLogConfigWith);
+        assertTrue(scriptLogConfig.isWithOutput());
+    }
+
+    @Test
     void testWithDateTimeFormatter() {
         // GIVEN
         ScriptLogConfig scriptLogConfig = new ScriptLogConfig();
@@ -216,6 +227,7 @@ class ScriptLogConfigTest {
         // GIVEN
         StringWriter sw = new StringWriter();
         boolean withTimestamp = true;
+        boolean withOutput = true;
         Clock fixedClock = Clock.fixed(Instant.parse("2026-06-03T07:15:38Z"), ZoneOffset.UTC);
         // WHEN
         ScriptLogConfig scriptLogConfig = ScriptLogConfig.builder()
@@ -223,6 +235,7 @@ class ScriptLogConfigTest {
             .maxLogLevel(ERROR)
             .section(SECTION)
             .withTimestamp(withTimestamp)
+            .withOutput(withOutput)
             .dateTimeFormatter(DATE_TIME_FORMATTER)
             .clock(fixedClock)
             .build();
@@ -232,6 +245,7 @@ class ScriptLogConfigTest {
         assertEquals(ERROR, scriptLogConfig.getMaxLogLevel());
         assertEquals(SECTION, scriptLogConfig.getSection());
         assertEquals(withTimestamp, scriptLogConfig.isWithTimeStamp());
+        assertEquals(withOutput, scriptLogConfig.isWithOutput());
         assertEquals(DATE_TIME_FORMATTER, scriptLogConfig.getDateTimeFormatter());
         assertEquals(fixedClock, scriptLogConfig.getClock());
     }

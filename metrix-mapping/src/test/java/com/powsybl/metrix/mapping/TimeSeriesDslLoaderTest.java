@@ -346,7 +346,7 @@ class TimeSeriesDslLoaderTest {
 
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
-            dslWithoutAllVersions.load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out), null);
+            dslWithoutAllVersions.load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out).withOutput(true), null);
         }
 
         String output = TestUtil.normalizeLineSeparator(outputStream.toString());
@@ -354,7 +354,7 @@ class TimeSeriesDslLoaderTest {
 
         outputStream.reset();
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
-            dslWithoutAllVersions.load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out), new ComputationRange(Collections.singleton(1), 0, 3));
+            dslWithoutAllVersions.load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out).withOutput(true), new ComputationRange(Collections.singleton(1), 0, 3));
         }
 
         output = TestUtil.normalizeLineSeparator(outputStream.toString());
@@ -363,7 +363,7 @@ class TimeSeriesDslLoaderTest {
         TimeSeriesDslLoader dslWithAllVersions = new TimeSeriesDslLoader(String.format(statScript, true));
         outputStream.reset();
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
-            dslWithAllVersions.load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out), new ComputationRange(Collections.singleton(1), 0, 3));
+            dslWithAllVersions.load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out).withOutput(true), new ComputationRange(Collections.singleton(1), 0, 3));
         }
 
         output = TestUtil.normalizeLineSeparator(outputStream.toString());
@@ -545,7 +545,7 @@ class TimeSeriesDslLoaderTest {
 
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
-            new TimeSeriesDslLoader(script).load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out), null);
+            new TimeSeriesDslLoader(script).load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out).withOutput(true), null);
         }
 
         String output = TestUtil.normalizeLineSeparator(outputStream.toString());
@@ -565,7 +565,7 @@ class TimeSeriesDslLoaderTest {
 
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
-            new TimeSeriesDslLoader(script).load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out), null);
+            new TimeSeriesDslLoader(script).load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out).withOutput(true), null);
         }
 
         String output = TestUtil.normalizeLineSeparator(outputStream.toString());

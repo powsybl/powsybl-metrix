@@ -51,7 +51,7 @@ class ScriptTimeSeriesDslLoaderTest {
         // load mapping script
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
-            new TimeSeriesDslLoader(script).load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out), null);
+            new TimeSeriesDslLoader(script).load(network, parameters, store, new DataTableStore(), new ScriptLogConfig(out).withOutput(true), null);
         }
 
         String output = TestUtil.normalizeLineSeparator(outputStream.toString());
