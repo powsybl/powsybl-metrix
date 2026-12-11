@@ -31,9 +31,9 @@ class LogScriptExtensionTest {
     private static final String HEADER_LINE = HEADER_LOG_LEVEL + SEPARATOR_COLUMN + HEADER_LOG_SECTION + SEPARATOR_COLUMN + HEADER_LOG_MESSAGE + System.lineSeparator();
 
     @Test
-    void loadBindsWriterFromConfig() {
+    void loadBindsWriterFromConfigWhenOutputIsEnabled() {
         StringWriter writer = new StringWriter();
-        ScriptLogConfig scriptLogConfig = new ScriptLogConfig(writer);
+        ScriptLogConfig scriptLogConfig = new ScriptLogConfig(writer).withOutput(true);
         Binding binding = new Binding();
 
         new LogScriptExtension().load(binding, Map.of(ScriptLogConfig.class, scriptLogConfig));

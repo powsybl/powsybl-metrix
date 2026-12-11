@@ -24,12 +24,14 @@ public class ScriptLogConfig {
     public static final DateTimeFormatter DATE_TIME_FORMATTER_DEFAULT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'").withZone(ZoneOffset.UTC);
     public static final boolean WITH_TIMESTAMP_DEFAULT = false;
     public static final boolean WITH_HEADER_DEFAULT = false;
+    public static final boolean WITH_OUTPUT_DEFAULT = false;
 
     private Writer writer;
     private System.Logger.Level maxLogLevel;
     private String section;
     private boolean withTimestamp;
     private boolean withHeader;
+    private boolean withOutput;
     private boolean headerWritten;
     private DateTimeFormatter dateTimeFormatter;
     private final Clock clock;
@@ -60,6 +62,7 @@ public class ScriptLogConfig {
         this.section = section;
         this.withTimestamp = withTimestamp;
         this.withHeader = WITH_HEADER_DEFAULT;
+        this.withOutput = WITH_OUTPUT_DEFAULT;
         this.dateTimeFormatter = dateTimeFormatter;
         this.clock = Clock.systemUTC();
     }
@@ -70,6 +73,7 @@ public class ScriptLogConfig {
         this.section = builder.section;
         this.withTimestamp = builder.withTimestamp;
         this.withHeader = builder.withHeader;
+        this.withOutput = builder.withOutput;
         this.dateTimeFormatter = builder.dateTimeFormatter;
         this.clock = builder.clock;
     }
@@ -104,6 +108,11 @@ public class ScriptLogConfig {
         return this;
     }
 
+    public ScriptLogConfig withOutput(boolean withOutput) {
+        this.withOutput = withOutput;
+        return this;
+    }
+
     public ScriptLogConfig withDateTimeFormatter(DateTimeFormatter dateTimeFormatter) {
         this.dateTimeFormatter = dateTimeFormatter;
         return this;
@@ -127,6 +136,10 @@ public class ScriptLogConfig {
 
     public boolean isWithHeader() {
         return this.withHeader;
+    }
+
+    public boolean isWithOutput() {
+        return this.withOutput;
     }
 
     public DateTimeFormatter getDateTimeFormatter() {
@@ -156,6 +169,7 @@ public class ScriptLogConfig {
         private String section = null;
         private boolean withTimestamp = WITH_TIMESTAMP_DEFAULT;
         private boolean withHeader = WITH_HEADER_DEFAULT;
+        private boolean withOutput = WITH_OUTPUT_DEFAULT;
         private DateTimeFormatter dateTimeFormatter = DATE_TIME_FORMATTER_DEFAULT;
         private Clock clock = Clock.systemUTC();
 
@@ -184,6 +198,11 @@ public class ScriptLogConfig {
 
         public Builder withHeader(boolean withHeader) {
             this.withHeader = withHeader;
+            return this;
+        }
+
+        public Builder withOutput(boolean withOutput) {
+            this.withOutput = withOutput;
             return this;
         }
 

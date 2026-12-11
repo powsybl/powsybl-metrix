@@ -154,7 +154,7 @@ public class MetrixInputAnalysis {
         }
         if (this.scriptLogConfig != null) {
             contextObjects.put(ScriptLogConfig.class, this.scriptLogConfig);
-            if (this.scriptLogConfig.getWriter() != null) {
+            if (this.scriptLogConfig.isWithOutput() && this.scriptLogConfig.getWriter() != null) {
                 contextObjects.put(Writer.class, this.scriptLogConfig.getWriter());
             }
         }

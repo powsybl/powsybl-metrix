@@ -22,9 +22,9 @@ class LogScriptExtension implements GroovyScriptExtension {
     void load(Binding binding, Map<Class<?>, Object> contextObjects) {
         ScriptLogConfig config = Optional.ofNullable(contextObjects.get(ScriptLogConfig.class) as ScriptLogConfig).orElse(new ScriptLogConfig())
         Writer out = config.getWriter();
-        if (out != null) {
+        if (config.isWithOutput() && out != null) {
             binding.out = out
-        } else {
+        } else if (out == null) {
             try {
                 out = binding.getProperty("out") as Writer
                 config.withWriter(out)

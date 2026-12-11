@@ -70,6 +70,7 @@ public class MetrixAnalysis {
     private String schemaName;
     private boolean withTimestamp;
     private boolean withHeader;
+    private boolean withOutput;
 
     public void setUpdateTask(Consumer<Future<?>> updateTask) {
         this.updateTask = updateTask;
@@ -89,6 +90,10 @@ public class MetrixAnalysis {
 
     public void setWithHeader(boolean withHeader) {
         this.withHeader = withHeader;
+    }
+
+    public void setWithOutput(boolean withOutput) {
+        this.withOutput = withOutput;
     }
 
     public void setInputLogWriter(Writer inputLogWriter) {
@@ -138,12 +143,14 @@ public class MetrixAnalysis {
                 .writer(scriptLogBufferedWriter)
                 .withTimestamp(this.withTimestamp)
                 .withHeader(this.withHeader)
+                .withOutput(this.withOutput)
                 .build();
             ScriptLogConfig inputLogConfig = ScriptLogConfig.builder()
                 .maxLogLevel(this.maxLogLevel)
                 .writer(inputLogBufferedWriter)
                 .withTimestamp(this.withTimestamp)
                 .withHeader(this.withHeader)
+                .withOutput(this.withOutput)
                 .build();
             TimeSeriesMappingConfig mappingConfig = loadMappingConfig(timeSeriesDslLoader, network, mappingParameters, scriptLogConfig, id);
             Map<String, NodeCalc> timeSeriesNodesAfterMapping = new HashMap<>(mappingConfig.getTimeSeriesNodes());

@@ -118,6 +118,7 @@ class MetrixAnalysisTest {
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
             MetrixAnalysis metrixAnalysis = metrixAnalysis(script, "");
             metrixAnalysis.setScriptLogWriter(out);
+            metrixAnalysis.setWithOutput(true);
             metrixAnalysis.runAnalysis("");
             String output = outputStream.toString();
             assertEquals("log" + System.lineSeparator(), output);

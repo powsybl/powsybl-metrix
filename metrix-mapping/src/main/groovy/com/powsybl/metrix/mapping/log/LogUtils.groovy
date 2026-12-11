@@ -34,7 +34,7 @@ class LogUtils {
     }
 
     static void logOut(ScriptLogConfig scriptLogConfig, String logLevel, String section, String message) {
-        writeHeader(scriptLogConfig);
+        writeHeader(scriptLogConfig)
         if (scriptLogConfig != null && scriptLogConfig.getWriter() != null && canLog(logLevel, scriptLogConfig.getMaxLogLevel())) {
             String timeStampFormatted = scriptLogConfig.getDateTimeFormatter().format(getInstantNow(scriptLogConfig))
             String line = buildLine(logLevel, section, message, scriptLogConfig.isWithTimeStamp(), timeStampFormatted)

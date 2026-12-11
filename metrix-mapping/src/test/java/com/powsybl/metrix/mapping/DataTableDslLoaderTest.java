@@ -66,7 +66,7 @@ class DataTableDslLoaderTest {
 
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         try (Writer out = new BufferedWriter(new OutputStreamWriter(outputStream))) {
-            new TimeSeriesDslLoader(script).load(network, parameters, store, dataTableStore, new ScriptLogConfig(out), null);
+            new TimeSeriesDslLoader(script).load(network, parameters, store, dataTableStore, new ScriptLogConfig(out).withOutput(true), null);
         }
 
         String output = TestUtil.normalizeLineSeparator(outputStream.toString());
