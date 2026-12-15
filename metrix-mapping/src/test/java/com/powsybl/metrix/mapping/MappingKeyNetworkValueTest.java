@@ -42,6 +42,7 @@ class MappingKeyNetworkValueTest {
         checkValue(key.getValue(new MappingKey(EquipmentVariable.MIN_P, id)), 0);
         checkValue(key.getValue(new MappingKey(EquipmentVariable.MAX_P, id)), 500);
         checkValue(key.getValue(new MappingKey(EquipmentVariable.VOLTAGE_REGULATOR_ON, id)), 1);
+        checkValue(key.getValue(new MappingKey(EquipmentVariable.IS_REGULATING, id)), 1);
         checkValue(key.getValue(new MappingKey(EquipmentVariable.TARGET_V, id)), 406.45004272460938);
         checkValue(key.getValue(new MappingKey(EquipmentVariable.DISCONNECTED, id)), 0);
     }
@@ -125,6 +126,7 @@ class MappingKeyNetworkValueTest {
     void getVscConverterStationValueTest() {
         final String id = "FSSV.O1_FSSV.O1_HVDC2";
         checkValue(key.getValue(new MappingKey(EquipmentVariable.VOLTAGE_REGULATOR_ON, id)), 1);
+        checkValue(key.getValue(new MappingKey(EquipmentVariable.IS_REGULATING, id)), 1);
         checkValue(key.getValue(new MappingKey(EquipmentVariable.VOLTAGE_SETPOINT, id)), 406);
         checkValue(key.getValue(new MappingKey(EquipmentVariable.REACTIVE_POWER_SETPOINT, id)), 0);
     }

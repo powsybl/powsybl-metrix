@@ -211,7 +211,7 @@ class TimeSeriesMapToTest {
             assertAll(
                 () -> assertThat(results).containsEntry("FSSV.O11_G", List.of(EquipmentVariable.TARGET_Q, EquipmentVariable.TARGET_V, EquipmentVariable.DISCONNECTED, EquipmentVariable.TARGET_P)),
                 () -> assertThat(results).containsEntry("FSSV.O12_G", List.of(EquipmentVariable.MIN_P, EquipmentVariable.MAX_P)),
-                () -> assertThat(results).containsEntry("FVALDI11_G", List.of(EquipmentVariable.VOLTAGE_REGULATOR_ON)),
+                () -> assertThat(results).containsEntry("FVALDI11_G", List.of(EquipmentVariable.VOLTAGE_REGULATOR_ON, EquipmentVariable.IS_REGULATING)),
                 () -> assertThat(results).containsEntry("FSSV.O11_L", List.of(EquipmentVariable.P0, EquipmentVariable.Q0)),
                 () -> assertThat(results).containsEntry("FVALDI11_L", List.of(EquipmentVariable.FIXED_ACTIVE_POWER, EquipmentVariable.FIXED_REACTIVE_POWER)),
                 () -> assertThat(results).containsEntry("FVALDI11_L2", List.of(EquipmentVariable.VARIABLE_ACTIVE_POWER, EquipmentVariable.VARIABLE_REACTIVE_POWER)),
@@ -228,7 +228,7 @@ class TimeSeriesMapToTest {
                 () -> assertThat(results)
                     .containsEntry("FVALDI1_FVALDI1_HVDC1", List.of(EquipmentVariable.POWER_FACTOR)),
                 () -> assertThat(results)
-                    .containsEntry("FSSV.O1_FSSV.O1_HVDC1", List.of(EquipmentVariable.VOLTAGE_REGULATOR_ON,
+                    .containsEntry("FSSV.O1_FSSV.O1_HVDC1", List.of(EquipmentVariable.VOLTAGE_REGULATOR_ON, EquipmentVariable.IS_REGULATING,
                         EquipmentVariable.VOLTAGE_SETPOINT, EquipmentVariable.REACTIVE_POWER_SETPOINT)),
                 () -> assertThat(results)
                     .containsEntry("FP.AND1  FVERGE1  1", List.of(EquipmentVariable.DISCONNECTED)),

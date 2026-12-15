@@ -24,7 +24,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.threeten.extra.Interval;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.Objects;
@@ -38,6 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class TimeSeriesProviderTsTest {
 
     private Network network;
+    private ReadOnlyTimeSeriesStore store;
 
     private final MappingParameters mappingParameters = MappingParameters.load();
 
@@ -45,203 +49,103 @@ class TimeSeriesProviderTsTest {
     void setUp() {
         // create test network
         network = NetworkSerDe.read(Objects.requireNonNull(getClass().getResourceAsStream("/simpleNetwork.xml")));
+
+        // create time series store
+        TimeSeriesIndex index = RegularTimeSeriesIndex.create(Interval.parse("2015-01-01T00:00:00Z/2015-07-20T00:00:00Z"), Duration.ofDays(200));
+        store = new ReadOnlyTimeSeriesStoreCache(
+            TimeSeries.createDouble("ts1", index, 10d, 11d),
+            TimeSeries.createDouble("ts2", index, -10d, -11d));
     }
 
     @Test
-    void provideTsDefaultVariableTest() {
+    void provideTsDefaultVariableTest() throws IOException {
 
-        // mapping script
-        String script = String.join(System.lineSeparator(),
-                "provideTsGenerators {",
-                "    filter {",
-                "        generator.id==\"FSSV.O11_G\"",
-                "    }",
-                "}",
-                "provideTsLoads {",
-                "    filter {",
-                "        load.id==\"FSSV.O11_L\"",
-                "    }",
-                "}",
-                "provideTsHvdcLines {",
-                "    filter {",
-                "        hvdcLine.id==\"HVDC1\"",
-                "    }",
-                "}",
-                "provideTsBreakers {",
-                "    filter {",
-                "        breaker.id==\"FTDPRA1_FTDPRA1  FVERGE1  1_SC5_0\"",
-                "    }",
-                "}",
-                "provideTsPhaseTapChangers {",
-                "    filter {",
-                "        twoWindingsTransformer.id==\"FP.AND1  FTDPRA1  1\"",
-                "    }",
-                "}",
-                "provideTsRatioTapChangers {",
-                "    filter {",
-                "        twoWindingsTransformer.id==\"FP.AND1  FTDPRA1  1\"",
-                "    }",
-                "}",
-                "provideTsLccConverterStations {",
-                "    filter {",
-                "        lccConverterStation.id==\"FVALDI1_FVALDI1_HVDC1\"",
-                "    }",
-                "}",
-                "provideTsVscConverterStations {",
-                "    filter {",
-                "        vscConverterStation.id==\"FSSV.O1_FSSV.O1_HVDC1\"",
-                "    }",
-                "}");
+        try (InputStream scriptStream = Objects.requireNonNull(getClass().getResourceAsStream("/provide_ts_default_variable_mapping_script.groovy"))) {
+            // mapping script
+            String script = new String(scriptStream.readAllBytes(), StandardCharsets.UTF_8);
 
-        // create time series space mock
-        TimeSeriesIndex index = RegularTimeSeriesIndex.create(Interval.parse("2015-01-01T00:00:00Z/2015-07-20T00:00:00Z"), Duration.ofDays(200));
+            // load mapping script
+            TimeSeriesDslLoader dsl = new TimeSeriesDslLoader(script);
+            TimeSeriesMappingConfig mappingConfig = dsl.load(network, mappingParameters, store, new DataTableStore(), null);
 
-        ReadOnlyTimeSeriesStore store = new ReadOnlyTimeSeriesStoreCache(TimeSeries.createDouble("ts1", index, 10d, 11d));
-
-        // load mapping script
-        TimeSeriesDslLoader dsl = new TimeSeriesDslLoader(script);
-        TimeSeriesMappingConfig mappingConfig = dsl.load(network, mappingParameters, store, new DataTableStore(), null);
-
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.TARGET_P, "FSSV.O11_G")),
-            mappingConfig.getGeneratorTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.P0, "FSSV.O11_L"),
-            new MappingKey(EquipmentVariable.VARIABLE_ACTIVE_POWER, "FSSV.O11_L"),
-            new MappingKey(EquipmentVariable.FIXED_ACTIVE_POWER, "FSSV.O11_L")),
-            mappingConfig.getLoadTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.ACTIVE_POWER_SETPOINT, "HVDC1")),
-            mappingConfig.getHvdcLineTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.OPEN, "FTDPRA1_FTDPRA1  FVERGE1  1_SC5_0")),
-            mappingConfig.getBreakerTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.PHASE_TAP_POSITION, "FP.AND1  FTDPRA1  1")),
-            mappingConfig.getPhaseTapChangerTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.RATIO_TAP_POSITION, "FP.AND1  FTDPRA1  1")),
-            mappingConfig.getRatioTapChangerTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.POWER_FACTOR, "FVALDI1_FVALDI1_HVDC1")),
-            mappingConfig.getLccConverterStationTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.VOLTAGE_SETPOINT, "FSSV.O1_FSSV.O1_HVDC1")),
-            mappingConfig.getVscConverterStationTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.TARGET_P, "FSSV.O11_G")),
+                mappingConfig.getGeneratorTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.P0, "FSSV.O11_L"),
+                    new MappingKey(EquipmentVariable.VARIABLE_ACTIVE_POWER, "FSSV.O11_L"),
+                    new MappingKey(EquipmentVariable.FIXED_ACTIVE_POWER, "FSSV.O11_L")),
+                mappingConfig.getLoadTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.ACTIVE_POWER_SETPOINT, "HVDC1")),
+                mappingConfig.getHvdcLineTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.OPEN, "FTDPRA1_FTDPRA1  FVERGE1  1_SC5_0")),
+                mappingConfig.getBreakerTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.PHASE_TAP_POSITION, "FP.AND1  FTDPRA1  1")),
+                mappingConfig.getPhaseTapChangerTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.RATIO_TAP_POSITION, "FP.AND1  FTDPRA1  1")),
+                mappingConfig.getRatioTapChangerTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.POWER_FACTOR, "FVALDI1_FVALDI1_HVDC1")),
+                mappingConfig.getLccConverterStationTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.VOLTAGE_SETPOINT, "FSSV.O1_FSSV.O1_HVDC1")),
+                mappingConfig.getVscConverterStationTimeSeries());
+        }
     }
 
     @Test
-    void provideTsVariableTest() {
+    void provideTsVariableTest() throws IOException {
 
-        // mapping script
-        String script = String.join(System.lineSeparator(),
-                "provideTsGenerators {",
-                "    filter {",
-                "        generator.id==\"FSSV.O11_G\"",
-                "    }",
-                "    variables targetP, minP, maxP, targetQ, voltageRegulatorOn, targetV, disconnected",
-                "}",
-                "provideTsLoads {",
-                "    filter {",
-                "        load.id==\"FSSV.O11_L\"",
-                "    }",
-                "    variables p0, fixedActivePower, variableActivePower, q0, fixedReactivePower, variableReactivePower",
-                "}",
-                "provideTsHvdcLines {",
-                "    filter {",
-                "        hvdcLine.id==\"HVDC1\"",
-                "    }",
-                "    variables activePowerSetpoint, minP, maxP, nominalV",
-                "}",
-                "provideTsBreakers {",
-                "    filter {",
-                "        breaker.id==\"FTDPRA1_FTDPRA1  FVERGE1  1_SC5_0\"",
-                "    }",
-                "    variables open",
-                "}",
-                "provideTsTransformers {",
-                "    filter {",
-                "        twoWindingsTransformer.id==\"FP.AND1  FTDPRA1  1\"",
-                "    }",
-                "    variables ratedU1, ratedU2",
-                "}",
-                "provideTsPhaseTapChangers {",
-                "    filter {",
-                "        twoWindingsTransformer.id==\"FP.AND1  FTDPRA1  1\"",
-                "    }",
-                "    variables phaseTapPosition, regulationMode, phaseRegulating, targetDeadband",
-                "}",
-                "provideTsRatioTapChangers {",
-                "    filter {",
-                "        twoWindingsTransformer.id==\"FP.AND1  FTDPRA1  1\"",
-                "    }",
-                "    variables ratioTapPosition, loadTapChangingCapabilities, ratioRegulating, targetV",
-                "}",
-                "provideTsLccConverterStations {",
-                "    filter {",
-                "        lccConverterStation.id==\"FVALDI1_FVALDI1_HVDC1\"",
-                "    }",
-                "    variables powerFactor",
-                "}",
-                "provideTsVscConverterStations {",
-                "    filter {",
-                "        vscConverterStation.id==\"FSSV.O1_FSSV.O1_HVDC1\"",
-                "    }",
-                "    variables voltageSetpoint, voltageRegulatorOn, reactivePowerSetpoint",
-                "}",
-                "provideTsLines {",
-                "    filter {",
-                "        line.id==\"FP.AND1  FVERGE1  1\"",
-                "    }",
-                "    variables disconnected",
-                "}");
+        try (InputStream scriptStream = Objects.requireNonNull(getClass().getResourceAsStream("/provide_ts_mapping_script.groovy"))) {
+            // mapping script
+            String script = new String(scriptStream.readAllBytes(), StandardCharsets.UTF_8);
 
-        // create time series space mock
-        TimeSeriesIndex index = RegularTimeSeriesIndex.create(Interval.parse("2015-01-01T00:00:00Z/2015-07-20T00:00:00Z"), Duration.ofDays(200));
+            // load mapping script
+            TimeSeriesDslLoader dsl = new TimeSeriesDslLoader(script);
+            TimeSeriesMappingConfig mappingConfig = dsl.load(network, mappingParameters, store, new DataTableStore(), null);
 
-        ReadOnlyTimeSeriesStore store = new ReadOnlyTimeSeriesStoreCache(
-                TimeSeries.createDouble("ts1", index, 10d, 11d),
-                TimeSeries.createDouble("ts2", index, -10d, -11d));
-
-        // load mapping script
-        TimeSeriesDslLoader dsl = new TimeSeriesDslLoader(script);
-        TimeSeriesMappingConfig mappingConfig = dsl.load(network, mappingParameters, store, new DataTableStore(), null);
-
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.TARGET_P, "FSSV.O11_G"),
-                                     new MappingKey(EquipmentVariable.MIN_P, "FSSV.O11_G"),
-                                     new MappingKey(EquipmentVariable.MAX_P, "FSSV.O11_G"),
-                                     new MappingKey(EquipmentVariable.TARGET_Q, "FSSV.O11_G"),
-                                     new MappingKey(EquipmentVariable.VOLTAGE_REGULATOR_ON, "FSSV.O11_G"),
-                                     new MappingKey(EquipmentVariable.TARGET_V, "FSSV.O11_G"),
-                                     new MappingKey(EquipmentVariable.DISCONNECTED, "FSSV.O11_G")),
-                                     mappingConfig.getGeneratorTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.P0, "FSSV.O11_L"),
-                                     new MappingKey(EquipmentVariable.VARIABLE_ACTIVE_POWER, "FSSV.O11_L"),
-                                     new MappingKey(EquipmentVariable.FIXED_ACTIVE_POWER, "FSSV.O11_L"),
-                                     new MappingKey(EquipmentVariable.Q0, "FSSV.O11_L"),
-                                     new MappingKey(EquipmentVariable.VARIABLE_REACTIVE_POWER, "FSSV.O11_L"),
-                                     new MappingKey(EquipmentVariable.FIXED_REACTIVE_POWER, "FSSV.O11_L")),
-                                     mappingConfig.getLoadTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.ACTIVE_POWER_SETPOINT, "HVDC1"),
-                                     new MappingKey(EquipmentVariable.MIN_P, "HVDC1"),
-                                     new MappingKey(EquipmentVariable.MAX_P, "HVDC1"),
-                                     new MappingKey(EquipmentVariable.NOMINAL_V, "HVDC1")),
-                                     mappingConfig.getHvdcLineTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.OPEN, "FTDPRA1_FTDPRA1  FVERGE1  1_SC5_0")),
-                                     mappingConfig.getBreakerTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.RATED_U1, "FP.AND1  FTDPRA1  1"),
-                                     new MappingKey(EquipmentVariable.RATED_U2, "FP.AND1  FTDPRA1  1")),
-                                     mappingConfig.getTransformerTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.PHASE_TAP_POSITION, "FP.AND1  FTDPRA1  1"),
-                                     new MappingKey(EquipmentVariable.REGULATION_MODE, "FP.AND1  FTDPRA1  1"),
-                                     new MappingKey(EquipmentVariable.PHASE_REGULATING, "FP.AND1  FTDPRA1  1"),
-                                     new MappingKey(EquipmentVariable.TARGET_DEADBAND, "FP.AND1  FTDPRA1  1")),
-                                     mappingConfig.getPhaseTapChangerTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.RATIO_TAP_POSITION, "FP.AND1  FTDPRA1  1"),
-                                     new MappingKey(EquipmentVariable.TARGET_V, "FP.AND1  FTDPRA1  1"),
-                                     new MappingKey(EquipmentVariable.LOAD_TAP_CHANGING_CAPABILITIES, "FP.AND1  FTDPRA1  1"),
-                                     new MappingKey(EquipmentVariable.RATIO_REGULATING, "FP.AND1  FTDPRA1  1")),
-                                     mappingConfig.getRatioTapChangerTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.POWER_FACTOR, "FVALDI1_FVALDI1_HVDC1")),
-                                     mappingConfig.getLccConverterStationTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.VOLTAGE_SETPOINT, "FSSV.O1_FSSV.O1_HVDC1"),
-                                     new MappingKey(EquipmentVariable.VOLTAGE_REGULATOR_ON, "FSSV.O1_FSSV.O1_HVDC1"),
-                                     new MappingKey(EquipmentVariable.REACTIVE_POWER_SETPOINT, "FSSV.O1_FSSV.O1_HVDC1")),
-                                     mappingConfig.getVscConverterStationTimeSeries());
-        assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.DISCONNECTED, "FP.AND1  FVERGE1  1")),
-                                     mappingConfig.getLineTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.TARGET_P, "FSSV.O11_G"),
+                    new MappingKey(EquipmentVariable.MIN_P, "FSSV.O11_G"),
+                    new MappingKey(EquipmentVariable.MAX_P, "FSSV.O11_G"),
+                    new MappingKey(EquipmentVariable.TARGET_Q, "FSSV.O11_G"),
+                    new MappingKey(EquipmentVariable.VOLTAGE_REGULATOR_ON, "FSSV.O11_G"),
+                    new MappingKey(EquipmentVariable.IS_REGULATING, "FSSV.O11_G"),
+                    new MappingKey(EquipmentVariable.TARGET_V, "FSSV.O11_G"),
+                    new MappingKey(EquipmentVariable.DISCONNECTED, "FSSV.O11_G")),
+                mappingConfig.getGeneratorTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.P0, "FSSV.O11_L"),
+                    new MappingKey(EquipmentVariable.VARIABLE_ACTIVE_POWER, "FSSV.O11_L"),
+                    new MappingKey(EquipmentVariable.FIXED_ACTIVE_POWER, "FSSV.O11_L"),
+                    new MappingKey(EquipmentVariable.Q0, "FSSV.O11_L"),
+                    new MappingKey(EquipmentVariable.VARIABLE_REACTIVE_POWER, "FSSV.O11_L"),
+                    new MappingKey(EquipmentVariable.FIXED_REACTIVE_POWER, "FSSV.O11_L")),
+                mappingConfig.getLoadTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.ACTIVE_POWER_SETPOINT, "HVDC1"),
+                    new MappingKey(EquipmentVariable.MIN_P, "HVDC1"),
+                    new MappingKey(EquipmentVariable.MAX_P, "HVDC1"),
+                    new MappingKey(EquipmentVariable.NOMINAL_V, "HVDC1")),
+                mappingConfig.getHvdcLineTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.OPEN, "FTDPRA1_FTDPRA1  FVERGE1  1_SC5_0")),
+                mappingConfig.getBreakerTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.RATED_U1, "FP.AND1  FTDPRA1  1"),
+                    new MappingKey(EquipmentVariable.RATED_U2, "FP.AND1  FTDPRA1  1")),
+                mappingConfig.getTransformerTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.PHASE_TAP_POSITION, "FP.AND1  FTDPRA1  1"),
+                    new MappingKey(EquipmentVariable.REGULATION_MODE, "FP.AND1  FTDPRA1  1"),
+                    new MappingKey(EquipmentVariable.PHASE_REGULATING, "FP.AND1  FTDPRA1  1"),
+                    new MappingKey(EquipmentVariable.TARGET_DEADBAND, "FP.AND1  FTDPRA1  1")),
+                mappingConfig.getPhaseTapChangerTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.RATIO_TAP_POSITION, "FP.AND1  FTDPRA1  1"),
+                    new MappingKey(EquipmentVariable.TARGET_V, "FP.AND1  FTDPRA1  1"),
+                    new MappingKey(EquipmentVariable.LOAD_TAP_CHANGING_CAPABILITIES, "FP.AND1  FTDPRA1  1"),
+                    new MappingKey(EquipmentVariable.RATIO_REGULATING, "FP.AND1  FTDPRA1  1")),
+                mappingConfig.getRatioTapChangerTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.POWER_FACTOR, "FVALDI1_FVALDI1_HVDC1")),
+                mappingConfig.getLccConverterStationTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.VOLTAGE_SETPOINT, "FSSV.O1_FSSV.O1_HVDC1"),
+                    new MappingKey(EquipmentVariable.VOLTAGE_REGULATOR_ON, "FSSV.O1_FSSV.O1_HVDC1"),
+                    new MappingKey(EquipmentVariable.IS_REGULATING, "FSSV.O1_FSSV.O1_HVDC1"),
+                    new MappingKey(EquipmentVariable.REACTIVE_POWER_SETPOINT, "FSSV.O1_FSSV.O1_HVDC1")),
+                mappingConfig.getVscConverterStationTimeSeries());
+            assertEquals(ImmutableSet.of(new MappingKey(EquipmentVariable.DISCONNECTED, "FP.AND1  FVERGE1  1")),
+                mappingConfig.getLineTimeSeries());
+        }
     }
 
     @Test
@@ -253,11 +157,6 @@ class TimeSeriesProviderTsTest {
                 "        generator.id==\"FSSV.O11_G\"",
                 "    }",
                 "}");
-
-        // create time series space mock
-        TimeSeriesIndex index = RegularTimeSeriesIndex.create(Interval.parse("2015-01-01T00:00:00Z/2015-07-20T00:00:00Z"), Duration.ofDays(200));
-
-        ReadOnlyTimeSeriesStore store = new ReadOnlyTimeSeriesStoreCache(TimeSeries.createDouble("ts1", index, 10d, 11d));
 
         // load mapping script
         TimeSeriesDslLoader dsl = new TimeSeriesDslLoader(script);
@@ -277,11 +176,6 @@ class TimeSeriesProviderTsTest {
                 "        generator.id==\"XYZ\"",
                 "    }",
                 "}");
-
-        // create time series space mock
-        TimeSeriesIndex index = RegularTimeSeriesIndex.create(Interval.parse("2015-01-01T00:00:00Z/2015-07-20T00:00:00Z"), Duration.ofDays(200));
-
-        ReadOnlyTimeSeriesStore store = new ReadOnlyTimeSeriesStoreCache(TimeSeries.createDouble("ts1", index, 10d, 11d));
 
         // load mapping script
         TimeSeriesDslLoader dsl = new TimeSeriesDslLoader(script);

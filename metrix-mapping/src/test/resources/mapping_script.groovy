@@ -44,6 +44,13 @@ mapToGenerators {
 mapToGenerators {
     timeSeriesName 'ts1'
     filter {
+        generator.id=="FVALDI11_G"
+    }
+    variable isRegulating
+}
+mapToGenerators {
+    timeSeriesName 'ts1'
+    filter {
         generator.id=="FSSV.O11_G"
     }
     variable targetV
@@ -215,6 +222,13 @@ mapToVscConverterStations {
         vscConverterStation.id=="FSSV.O1_FSSV.O1_HVDC1"
     }
     variable voltageRegulatorOn
+}
+mapToVscConverterStations {
+    timeSeriesName 'ts1'
+    filter {
+        vscConverterStation.id=="FSSV.O1_FSSV.O1_HVDC1"
+    }
+    variable isRegulating
 }
 mapToVscConverterStations {
     timeSeriesName 'ts1'

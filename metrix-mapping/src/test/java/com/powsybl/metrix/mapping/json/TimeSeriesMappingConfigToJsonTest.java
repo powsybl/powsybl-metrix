@@ -96,6 +96,7 @@ class TimeSeriesMappingConfigToJsonTest {
         new MappingKey(EquipmentVariable.LOAD_TAP_CHANGING_CAPABILITIES, "tc2"));
     private final Set<MappingKey> lccConverterStationTs = ImmutableSet.of(new MappingKey(EquipmentVariable.POWER_FACTOR, "lcc1"));
     private final Set<MappingKey> vscConverterStationTs = ImmutableSet.of(new MappingKey(EquipmentVariable.VOLTAGE_REGULATOR_ON, "vsc1"),
+        new MappingKey(EquipmentVariable.IS_REGULATING, "vsc1"),
         new MappingKey(EquipmentVariable.VOLTAGE_SETPOINT, "vsc2"));
 
     private final Set<String> unmappedGenerators = ImmutableSet.of("ug1");

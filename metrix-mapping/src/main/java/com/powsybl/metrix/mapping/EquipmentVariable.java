@@ -36,7 +36,8 @@ public enum EquipmentVariable implements MappingVariable {
     OPEN("open"),
     PHASE_TAP_POSITION("phaseTapPosition"),
     RATIO_TAP_POSITION("ratioTapPosition"),
-    VOLTAGE_REGULATOR_ON("voltageRegulatorOn"),
+    @Deprecated VOLTAGE_REGULATOR_ON("voltageRegulatorOn"),
+    IS_REGULATING("isRegulating"),
     TARGET_V("targetV"),
     NOMINAL_V("nominalV"),
     REGULATION_MODE("regulationMode"),
@@ -94,6 +95,7 @@ public enum EquipmentVariable implements MappingVariable {
                                                                                  EquipmentVariable.MIN_P,
                                                                                  EquipmentVariable.MAX_P,
                                                                                  EquipmentVariable.VOLTAGE_REGULATOR_ON,
+                                                                                 EquipmentVariable.IS_REGULATING,
                                                                                  EquipmentVariable.TARGET_V,
                                                                                  EquipmentVariable.DISCONNECTED);
     private static final Set<EquipmentVariable> BATTERY_VARIABLES = EnumSet.of(EquipmentVariable.TARGET_P,
@@ -124,6 +126,7 @@ public enum EquipmentVariable implements MappingVariable {
                                                                                          EquipmentVariable.TARGET_V);
     private static final Set<EquipmentVariable> LCC_CONVERTER_VARIABLES = EnumSet.of(EquipmentVariable.POWER_FACTOR);
     private static final Set<EquipmentVariable> VSC_CONVERTER_VARIABLES = EnumSet.of(EquipmentVariable.VOLTAGE_REGULATOR_ON,
+                                                                                     EquipmentVariable.IS_REGULATING,
                                                                                      EquipmentVariable.VOLTAGE_SETPOINT,
                                                                                      EquipmentVariable.REACTIVE_POWER_SETPOINT);
 
